@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPA "PASTEL"</title>
+	 <link rel="stylesheet" href="assets/styles.css" />
+   <link rel="icon" href="assets/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+	
+    <style>
+        /* Reset & Basic Styling */
+        :root {
+            --primary-color: #007BFF;
+            --secondary-color: #6c757d;
+            --background-color: #f4f7f6;
+            --card-bg-color: #ffffff;
+            --text-color: #333;
+            --heading-color: #0056b3;
+            --success-color: #28a745;
+            --font-family: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigasi */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 5%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: flex;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            color: blue;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: red;
+        }
+
+        /* Main Content & Page Styling */
+        main {
+            padding: 2rem 5%;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1, h2 {
+            color: var(--heading-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Halaman Home */
+        .hero {
+			
+			padding: 2rem;
+            background: var(--card-bg-color);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+			box-shadow: 0 2px 2px rgba(0,0,0,0.05);
+        }
+
+        .hero img {
+            max-width: 300px;
+            margin-top: 1rem;
+            border-radius: 8px;
+        }
+
+        .info-card {
+            background: var(--card-bg-color);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        /* Halaman Materi & Aktivitas */
+        .materi-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .materi-card, .aktivitas-card {
+            background: var(--card-bg-color);
+            padding: 0.2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .materi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .btn-materi {
+            display: inline-block;
+            margin-top: 1rem;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .btn-materi:hover {
+            background-color: var(--heading-color);
+        }
+
+        /* Halaman Evaluasi & Form */
+        #evaluasiForm {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg-color);
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: var(--font-family);
+            font-size: 1rem;
+        }
+
+        .soal {
+            margin-bottom: 1.5rem;
+            border: 2px solid var(--primary-color);
+            padding-left: 1rem;
+        }
+
+        .soal label {
+            display: block;
+            margin: 0.5rem 0;
+            cursor: pointer;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #218838;
+        }
+
+        #loading {
+            text-align: center;
+            margin-top: 1rem;
+            color: var(--secondary-color);
+        }
+        #status {
+            text-align: center;
+            margin-top: 1rem;
+            font-weight: 600;
+        }
+
+        /* Halaman Sertifikat & Tanda Tangan */
+        .sertifikat-container {
+            max-width: 800px;
+            margin: 1rem auto;
+            padding: 2rem;
+            border: 10px solid var(--primary-color);
+            background-color: white;
+            text-align: center;
+            border-radius: 2px;
+            background: linear-gradient(135deg, #e3f2fd, #f8f9fa);
+        }
+        .sertifikat-container h2 {
+            font-size: 2.5rem;
+            color: var(--heading-color);
+        }
+        .sertifikat-container .selamat {
+            font-size: 1.2rem;
+            margin-top: 1rem;
+        }
+        #namaSertifikat {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin: 1rem 0;
+            font-weight: 700;
+        }
+        .ttd {
+            margin-top: 1rem;
+        }
+        .signature-image {
+            width: 150px; /* Lebar tanda tangan diubah agar proporsional */
+            height: auto; /* Tinggi menyesuaikan otomatis untuk menjaga rasio aspek */
+            margin-bottom: -15px; /* Menarik gambar ke bawah agar pas di atas garis */
+        }
+        .signature-line {
+            width: 280px;
+            margin: 0 auto;
+            border-bottom: 2px solid #555;
+            padding-top: 5px;
+        }
+        .nama-kepsek {
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        /* Print Styles for Certificate */
+        @media print {
+            body, header, main {
+                margin: 0;
+                padding: 0;
+                box-shadow: none;
+            }
+            header, .page:not(#sertifikat), #sertifikat .btn {
+                display: none !important;
+            }
+            .page#sertifikat {
+                display: block !important;
+                animation: none;
+            }
+            .sertifikat-container {
+                margin: 0;
+                border: 10px solid black;
+                max-width: 100%;
+                height: auto;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            main {
+                padding: 1rem 3%;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            .sertifikat-container h2 {
+                font-size: 2rem;
+            }
+            #namaSertifikat {
+                font-size: 1.8rem;
+            }
+        }
+	
+	
+		card{background:var(--card);border:1px solid #e5e7eb;border-radius:16px;padding:18px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.login-card{max-width:380px;margin:10px auto}
+.form-row{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+input,select{padding:12px;border:1px solid #e2e8f0;border-radius:12px;font-size:20px;outline:none}
+input:focus,select:focus{border-color:var(--ring);box-shadow:0 0 0 4px rgba(147,197,253,.35)}
+.helper{font-size:.9rem;color:var(--muted)}
+.alert{margin-top:8px}
+
+	/*cetak sertifikat*/
+		@media print {
+    /* Perintah untuk mencetak dalam mode lanskap */
+    @page {
+        size: landscape;
+        margin: 0;
+    }
+
+    /* ... aturan lainnya untuk merapikan tampilan cetak ... */
+    
+    .sertifikat-container {
+        width: 100%;
+        height: 85vp; /* Memenuhi tinggi layar cetak */
+        display: flex;
+        flex-direction: column;
+        justify-content: center; /* Memusatkan konten secara vertikal */
+    }
+}
+
+-   **`@page { size: landscape; }`**: Ini adalah perintah kuncinya. Aturan ini secara spesifik memberitahu browser untuk mengatur *preview* cetak dan hasil cetak fisik ke orientasi lanskap.
+-   **Tampilan Disesuaikan**: Saya juga menyesuaikan `width` dan `height` dari `.sertifikat-container` agar memenuhi seluruh halaman cetak dan menggunakan `flexbox` untuk memastikan konten tetap berada di tengah dengan rapi.
+
+Sekarang, saat Anda menekan tombol "Cetak Sertifikat", pratinjau cetak akan otomatis muncul dalam format lanskap.
+    </style>
+</head>
+<body>
+
+    <header>
+	<div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <img src="assets/logo.png" alt="Logo" onerror="this.src='https://dummyimage.com/112x112/ffffff/e2e8f0.png&text=Logo'">
+        <div class="title">
+          <h1>SESSMEN SUMATIF 3</h1>
+          <span>Halo, <strong data-username></strong> 👋</span>
+        </div>
+		<div class="menu">
+        <button class="btn" onclick="logout()">Logout</button>
+      </div>
+		
+      </div>
+	   <nav>   
+            <ul>
+                <li><a href="#" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" onclick="showPage('materi')">Materi</a></li>
+                <li><a href="#" onclick="showPage('aktivitas')">Aktivitas</a></li>
+                <li><a href="#" onclick="showPage('evaluasi')">Evaluasi</a></li>
+            </ul>
+        </nav>     
+    </div>   
+	</div>       
+    </header>
+
+    <main>
+        <!-- Halaman Home -->
+    <section id="home" class="page active">           
+
+	   <div class="info-card" style="text-align: justify">   
+       <h2>Petunjuk</h2>
+		
+        <ol><li>Tulis identitas kalian dengan lengkap menggunakan huruf kapital (tercetak di sertifikat)</li>
+		<li>Dalam asesmen sumatif kalian juga diminta untuk menuliskan refleksi pembelajaran.</li>
+		</ol>		    
+		</div><br>
+	
+	     <section class="materi-card">
+		<button class="btn" onclick="showPage('evaluasi')" style="class=btn outline">MULAI MENGERJAKAN SUMATIF</button>
+	   </section>
+    </section>
+</section>
+        <!-- Halaman Evaluasi -->
+        <section id="evaluasi" class="page">
+			<form id="evaluasiForm">
+			<div class="card login-card" style="background-color : gray">
+                <div class="form-group">
+                    <label for="namaSiswa" style="color: blue; font-size:20px">Nama Lengkap:</label>
+                    <input type="text" id="namaSiswa" name="NamaSiswa" required placeholder="Masukkan nama lengkap...">
+                </div>
+				<div class="form-group">
+                    <label for="nis" style="color: blue; font-size:20px">NIS:</label>
+                    <input type="text" id="nis" name="nis" required placeholder="Masukkan NIS (con: 2312)">
+               
+                </div>
+				<div class="form-group">
+				<label for="kelas" style="color: blue; font-size:20px">Kelas</label>
+				<select id ="kelas" name="kelas" style ="width:200px; height:50px; font-size:20px">				
+															<option name="kelas" value="">--kelas--</option> 
+															<option name="kelas" value="7A">7A </option>
+															<option name="kelas" value="7B">7B</option> 	
+															<option name="kelas" value="7C">7C</option> 
+															<option name="kelas" value="7D">7D</option> 																			 
+															</select>
+				</div>											
+			</div>
+				
+				<div class="info-card">  
+                    <center><h2>SOAL PILIHAN GANDA</h2></center>                   
+                </div>
+				
+				<div class="soal" >
+                    1. Manakah diantara pernyataan berikut yang <strong >tidak benar</strong> tentang suhu?
+                    <label><input type="radio" name="pg1" value="A" required> A. Suhu adalah derajat panas suatu benda</label>
+                    <label><input type="radio" name="pg1" value="B"> B. Benda yang panas mempunyai suhu lebih tinggi</label>
+                    <label><input type="radio" name="pg1" value="C"> C. Benda yang panas mempunyai suhu lebih rendah</label>
+                    <label><input type="radio" name="pg1" value="D"> D. Benda yang dingin mempunyai suhu lebih rendah</label>
+                </div>
+                
+               	<div class="soal" >
+                    <p>2. Perhatikan pernyataan berikut:</p>
+					<ol><li>warna mengkilat</li>
+						<li>harganya murah</li>
+						<li>beracun</li>
+						<li>menguap pada suhu 350 derajat Celcius</li>
+					</ol>
+					<ol><P>kelebihan raksa sebagai yang muai dalam termometer terdapat pada nomor....</p></ol>
+                    <label><input type="radio" name="pg2" value="A" required> A. 1 dan 2</label>
+                    <label><input type="radio" name="pg2" value="B"> B. 2 dan 3</label>
+                    <label><input type="radio" name="pg2" value="C"> C. 3 dan 4</label>
+                    <label><input type="radio" name="pg2" value="D"> D. 1 dan 4</label>
+                </div>
+				
+                <div class="soal">
+                   <ol>
+					3. Manakah diantara pernyataan berikut yang <strong >tidak benar</strong> tentang kalor?
+                    <label><input style="text-indent: 50px;" type="radio" name="pg3" value="A" required> A. Kalor disebut juga panas</label>
+                    <label><input style="text-indent: 50px;" type="radio" name="pg3" value="B"> B. Kalor adalah energi panas</label>
+                    <label><input style="text-indent: 50px;" type="radio" name="pg3" value="C"> C.Kalor dapat berpindah dari benda yang bersuhu rendah ke benda yang bersuhu tinggi</label></li>
+					<label><input style="text-indent: 50px;" type="radio" name="pg3" value="D"> D. Satuan kalor adalah Joule</label>
+				   </ol>
+				</div>
+                
+                <div class="soal">
+                  4. Perhatikan pernyataan berikut:
+					<br style="text-indent: 50px;">
+						1. massa zat<br >
+						2. kalor jenis zat<br>    
+						3. perubahan suhu zat<br>
+						4. bentuk zat<br>
+					<ol><P>Berdasar pernyataan di atas, jumlah kalor yang digunakan untuk menaikkan suhu dipengeruhi oleh nomor....</p></ol>
+                    <label><input type="radio" name="pg4" value="A" required> A. 1, 2 dan 3</label>
+                    <label><input type="radio" name="pg4" value="B"> B. 1, 2 dan 4</label>
+                    <label><input type="radio" name="pg4" value="C"> C. 1, 3, dan 4</label>
+                    <label><input type="radio" name="pg4" value="D"> D. 2, 3, dan 4</label>
+                </div>
+				
+				<div class="soal">
+                    <p>5. Perhatikan pernyataan berikut:</p>
+					<br style="text-indent: 50px;">
+						1. massa zat<br>
+						2. kalor jenis zat<br>
+						3. kalor lebur zat<br>
+						4. perubahan suhu zat<br><br>
+					
+					Berdasar pernyataan di atas, jumlah kalor yang digunakan untuk merubah wujud zat dipengeruhi oleh nomor....
+                    <label><input type="radio" name="pg5" value="A" required> A. 1 dan 2 </label>
+                    <label><input type="radio" name="pg5" value="B"> B. 1 dan 3</label>
+                    <label><input type="radio" name="pg5" value="C"> C. 2 dan 3</label>
+                    <label><input type="radio" name="pg5" value="D"> D. 2 dan 4</label>
+                </div>
+				
+				<div class="soal">
+                    <p>6. Perpindahan kalor melalui zat perantara tanpa disertai perpindahan partikel zat merupakan pengertian dari....</p>
+					
+					<ol><P>Berdasar pernyataan di atas, jumlah kalor yang digunakan untuk merubah wujud zat dipengeruhi oleh nomor....</p></ol>
+                    <label><input type="radio" name="pg6" value="A" required> A. Konduksi </label>
+                    <label><input type="radio" name="pg6" value="B"> B. Konveksi</label>
+                    <label><input type="radio" name="pg6" value="C"> C. Radiasi</label>
+                    <label><input type="radio" name="pg6" value="D"> D. Dehidrasi</label>
+                </div>
+				
+				<div class="soal">
+                    <p>7. Perhatikan gambar berikut!</p>
+					<center><img src="assets/radiasi.png" alt="Jadwal Pelajaran" style="width:60%;border:1px solid #e2e8f0;border-radius:12px" /></center>
+					<ol><P>Perpindahan kalor seperti gambar di atas merupakan perpindahan kalor secara....</p></ol>
+                    <label><input type="radio" name="pg7" value="A" required> A. Konduksi </label>
+                    <label><input type="radio" name="pg7" value="B"> B. Konveksi</label>
+                    <label><input type="radio" name="pg7" value="C"> C. Radiasi</label>
+                    <label><input type="radio" name="pg7" value="D"> D. Dehidrasi</label>
+                </div>
+				
+				<div class="soal">
+                    <p>8. Pernyataan yang <strong > benar</strong> tentang pemuaian adalah?</p>
+                    <ol><label><input type="radio" name="pg8" value="A" required> A. Bertambahnya ukuran benda saat suhu benda turun</ol></label>
+                    <label><input type="radio" name="pg8" value="B"> B. Bertambahnya ukuran benda saat suhu benda naik</label>
+                    <label><input type="radio" name="pg8" value="C"> C. Bertambahnya ukuran benda saat suhu benda tetap</label>
+                    <label><input type="radio" name="pg8" value="D"> D. berkurangnya ukuran benda saat suhu benda naik</label>
+                </div>
+                
+                <div class="soal">
+                    <p>9. Perhatikan gambar berikut!:</p>
+					<center><img src="assets/koefisien.png" alt="Jadwal Pelajaran" style="width:100%;border:1px solid #e2e8f0;border-radius:12px" /></center>
+					<ol><P>Benda yang paling mudah memuai adalah</p></ol>
+                    <label><input type="radio" name="pg9" value="A" required> A. kaca biasa</label>
+                    <label><input type="radio" name="pg9" value="B"> B. kaca pirex</label>
+                    <label><input type="radio" name="pg9" value="C"> C. aluminium</label>
+                    <label><input type="radio" name="pg9" value="D"> D. tembaga</label>
+                </div>
+				<div class="soal">
+                    <p>10. Perhatikan gambar berikut!:</p>
+					<center><img src="assets/muschen.png" alt="Jadwal Pelajaran" style="width:100%;border:1px solid #e2e8f0;border-radius:12px" /></center>
+					<ol><P>Logam yang memuainya paling panjang adalah</p></ol>
+                    <label><input type="radio" name="pg10" value="A" required> logamn A</label>
+                    <label><input type="radio" name="pg10" value="B"> logam B</label>
+                    <label><input type="radio" name="pg10" value="C"> logam C</label>
+                    <label><input type="radio" name="pg10" value="D"> logam D</label>
+                </div>
+				
+				<div class="info-card">  
+                    <center><h2>SOAL URAIAN</h2></center>                   
+                </div>
+				
+				<div class="soal">
+                    <label for="uraian1">11. Tuliskan empat macam skala termometer yang kalian ketahui!</label>
+                    <textarea id="uraian1" name="Uraian1" rows="6" required placeholder=""></textarea>
+                </div>
+				
+				<div class="soal">
+                    <label for="uraian2">12. Tuliskan titik tetap atas (TTA) dan titik tetap bawah (TTB) untuk termometer skala celcius dan reamur!</label>
+                    <textarea id="uraian2" name="Uraian2" rows="6" required placeholder=""></textarea>
+                </div>
+				
+				<div class="soal">
+                    <label for="uraian3">13. Air hangat ketika diukur dengan skala celcius menunjukkan suhu 50 derajat, berapa suhu air hangat jika diukur dengan skala termometer reamur</label>
+                    <textarea id="uraian3" name="Uraian3" rows="6" required placeholder=""></textarea>
+                </div>
+
+                <div class="soal">
+                    <label for="uraian4">14. Buatlah 3 kalimat yang berhubungan dengan kalor. (pengertian, arah perpindahan, dan satuan)</label>
+                    <textarea id="uraian4" name="Uraian4" rows="6" required placeholder=""></textarea>
+                </div>
+				
+				<div class="soal">
+                    <label for="uraian5">15. Sebutkan dan jelaskan 3 macam perpindahan kalor</label>
+                    <textarea id="uraian5" name="Uraian5" rows="6" required placeholder=""></textarea>
+                </div>
+				
+				<div class="soal">
+                    <label for="uraian6">16. Bagaimana proses terjadinya angin darat</label>
+                    <textarea id="uraian6" name="Uraian6" rows="6" required placeholder=""></textarea>
+                </div>
+				
+				<div class="soal">
+                    <label for="uraian7">17. Hitung banyaknya kalor yang digunkan untuk menaikkan suhu benda yang massanya 1 kg, dari suhu 20 derajat menjadi 50 derajat jika kalor jenis benda 2100 j/kgoC</label>
+                    <textarea id="uraian7" name="Uraian7" rows="6" required placeholder=""></textarea>
+                </div>
+				
+				<div class="soal">
+                    <label for="uraian8">18. Hitung banyaknya kalor yang digunakan untuk meleburkan es yang massanya 1 kg, jika kalor lebur es = 336.000 j/kg!</label>
+                    <textarea id="uraian8" name="Uraian8" rows="6" required placeholder=""></textarea>
+                </div>
+				
+				 <div class="soal">
+                    <label for="uraian9">19. Tuliskan 3 manfaat pemuaian dalam kehidupan sehari-hari!</label>
+                    <textarea id="uraian9" name="Uraian9" rows="6" required placeholder=""></textarea>
+                </div>
+				
+				<div class="soal">
+                    <label for="uraian10">20. Mengapa sambungan rel kereta api dibuat renggang (ada celah)?</label>
+                    <textarea id="uraian10" name="Uraian10" rows="6" required placeholder=""></textarea>
+                </div>
+
+                <button type="submit" class="btn" id="submitBtn">Kirim Jawaban</button>
+                <div id="loading" style="display:none;">Mengirim jawaban...</div>
+                <div id="status"></div>
+            </form>
+        </section>
+        
+        <!-- Halaman Sertifikat (Tersembunyi) -->
+        <section id="sertifikat" class="page">
+            <div class="sertifikat-container">
+                <h2>Sertifikat Sumatif</h2>
+                <p class="selamat">Dengan ini menyatakan bahwa:</p>
+				<p><h3>Ananda :</h3><strong id="namaSertifikat"></strong> </p>              
+                <p>Telah berhasil menyelesaikan  materi  <strong>"SUHU dan PERUBAHANNYA"</strong>.</p>
+                <p>Skor Akhir: <strong id="skorSertifikat"></strong></p>
+                <p class="tanggal">Diberikan pada: <span id="tanggalSertifikat"></span></p>
+                <div class="ttd">
+                    <p>Guru Mata Pelajaran IPA</p>
+                    <!-- Ganti font-based signature dengan gambar -->
+                    <img src="https://i.imgur.com/8a0IMo7.png" alt="Tanda Tangan" class="signature-image">
+                    <div class="signature-line">
+                        <p class="nama-kepsek">Supriyono, S.Pd</p>
+						<p class="nip">NIP. 197408012003121006</p>
+                    </div>
+                </div>
+                 <button class="btn" onclick="window.print()">Cetak Sertifikat</button>
+            </div>
+        </section>
+
+    </main>
+	
+     <script>
+	 //----logout---
+	  function logout(){ localStorage.removeItem('ipa_user'); window.location.href='index.html'; }
+	 //-----halaman login---
+	 (function(){
+    const user = JSON.parse(localStorage.getItem('ipa_user')||'null');
+    const required = document.body.getAttribute('data-role');
+    if(!user){ window.location.href = 'login.html'; return; }
+    if(required && user.role !== required){
+      alert('Anda tidak memiliki akses ke halaman ini.');
+      window.location.href = 'login.html';
+      return;
+    }
+    const nameEls = document.querySelectorAll('[data-username]');
+    nameEls.forEach(el => el.textContent = user.name || user.username);
+  })();
+  // --- URL Google Apps Script Anda akan ditempel di sini ---
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz9W9XjGvHZ9Xw_fAOj8VjdUh7RCtfCIt4Kh4Px8T9bNAWfkTqrpWFVzcjKXnlEv8XXuw/exec';
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        const form = document.getElementById('evaluasiForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Mengirim...';
+
+            const data = new FormData(form);
+            const namaSiswa = data.get('NamaSiswa');
+            let skor = 0;
+            const KKM = 75;
+
+                       // --- SKORING PILIHAN GANDA (10 soal @ 3 poin = 30 poin) ---
+            const kunciPG = {pg1: 'C', pg2: 'D', pg3: 'C', pg4: 'A',pg5: 'B', pg6: 'A', pg7: 'C', pg8: 'B', pg9: 'C' , pg10: 'C' };
+            if (data.get('pg1') === kunciPG.pg1) skor += 3;
+            if (data.get('pg2') === kunciPG.pg2) skor += 3;
+			if (data.get('pg3') === kunciPG.pg3) skor += 3;
+            if (data.get('pg4') === kunciPG.pg4) skor += 3;
+			if (data.get('pg5') === kunciPG.pg5) skor += 3;
+			if (data.get('pg6') === kunciPG.pg6) skor += 3;
+            if (data.get('pg7') === kunciPG.pg7) skor += 3;
+			if (data.get('pg8') === kunciPG.pg8) skor += 3;
+            if (data.get('pg9') === kunciPG.pg9) skor += 3;
+			if (data.get('pg10') === kunciPG.pg10) skor += 3;
+            
+            
+            // --- SKORING URAIAN (10 soal @ 7 poin = 70 poin) ---
+			let skorUraian1 = 0;
+            const jawaban1 = (data.get('Uraian1') || '').toLowerCase();
+            if (jawaban1.includes('celcius') && jawaban1.includes('reamur') && (jawaban1.includes('fahrenheit') || jawaban1.includes('')) ) skorUraian1 += 7;
+            
+            skor += Math.min(skorUraian1, 7);
+
+            let skorUraian2 = 0;
+            const jawaban2 = (data.get('Uraian2') || '').toLowerCase();
+            if ((jawaban2.includes('100') || jawaban2.includes('0')) ) skorUraian2 += 4;
+            if ((jawaban2.includes('80') || jawaban2.includes('0')) ) skorUraian2 += 3;
+           
+            skor += Math.min(skorUraian2, 7);
+
+            let skorUraian3 = 0;
+            const jawaban3 = (data.get('Uraian3') || '').toLowerCase();
+            if (jawaban3.includes('40') ) skorUraian3 += 7;
+            
+            skor += Math.min(skorUraian3, 7);
+			
+            let skorUraian4 = 0;
+            const jawaban4 = (data.get('Uraian4') || '').toLowerCase();
+            if (jawaban4.includes('panas') && jawaban4.includes('tinggi') && (jawaban4.includes('menuju') || jawaban4.includes('rendah')) )skorUraian4 += 7;
+
+			 skor += Math.min(skorUraian4, 7);
+			
+           let skorUraian5 = 0;
+            const jawaban5 = (data.get('Uraian5') || '').toLowerCase();
+            if ((jawaban5.includes('konduksi') || jawaban5.includes('perantara')|| jawaban5.includes('perpindahan')) ) skorUraian5 += 3;
+			if ((jawaban5.includes('konveksi') || jawaban5.includes('perantara')|| jawaban5.includes('perpindahan')) ) skorUraian5 += 3;
+            if ((jawaban5.includes('radiasi') || jawaban5.includes('perantara')) ) skorUraian5 += 3;
+           
+            skor += Math.min(skorUraian5, 7);
+
+            let skorUraian6 = 0;
+            const jawaban6 = (data.get('Uraian6') || '').toLowerCase();
+            if (jawaban6.includes('malam') && jawaban6.includes('darat') && (jawaban6.includes('menuju') || jawaban6.includes('laut')) )skorUraian6 += 7;
+
+			 skor += Math.min(skorUraian6, 7);
+			 
+			 let skorUraian7 = 0;
+            const jawaban7 = (data.get('Uraian7') || '').toLowerCase();
+            if (jawaban7.includes('63000') ) skorUraian7 += 7;
+            
+            skor += Math.min(skorUraian7, 7);
+			
+			let skorUraian8 = 0;
+            const jawaban8 = (data.get('Uraian8') || '').toLowerCase();
+            if (jawaban8.includes('336000') ) skorUraian8 += 7;
+            
+            skor += Math.min(skorUraian8, 7);
+			
+			let skorUraian9 = 0;
+            const jawaban9 = (data.get('Uraian9') || '').toLowerCase();
+            if ((jawaban9.includes('raksa') || jawaban9.includes('panas')) ) skorUraian9 += 3;
+            if ((jawaban9.includes('pengelingan') || jawaban9.includes('logam')) ) skorUraian9 += 2;
+			if ((jawaban9.includes('pemasangan') || jawaban9.includes('roda')) ) skorUraian9 += 2;
+            
+            skor += Math.min(skorUraian9, 7);
+
+            let skorUraian10 = 0;
+            const jawaban10 = (data.get('Uraian10') || '').toLowerCase();
+           if (jawaban10.includes('panas') && jawaban10.includes('memuai') && (jawaban10.includes('bengkok') || jawaban10.includes('dingin')) )skorUraian10 += 7;
+           
+            skor += Math.min(skorUraian10, 7);
+
+          // --- Kirim Data ke Google Apps Script ---
+            const formDataObject = Object.fromEntries(data.entries());
+            formDataObject.Skor = skor;
+
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors', // Penting untuk Apps Script
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formDataObject)
+            })
+            .then(res => {
+                console.log("Data berhasil dikirim ke Google Sheet");
+                // Tampilkan hasil setelah data terkirim
+                if (skor >= KKM) {
+                    document.getElementById('namaSertifikat').textContent = namaSiswa;
+                    document.getElementById('skorSertifikat').textContent = skor;
+                    document.getElementById('tanggalSertifikat').textContent = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
+                    showPage('sertifikat');
+                } else {
+                    alert(`Skor Anda adalah ${skor}. Maaf, Anda belum memenuhi kriteria kelulusan (${KKM}). Teruslah belajar dan coba lagi!`);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Terjadi kesalahan saat mengirim data. Silakan coba lagi.');
+            })
+            .finally(() => {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Kirim Jawaban';
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', () => showPage('home'));
+    </script>

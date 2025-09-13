@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPA "PASTEL"</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+   <link rel="icon" href="assets/icon.png" />
+</head>
+
+<body "data-role=siswa">
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <img src="assets/logo.png" alt="Logo" onerror="this.src='https://dummyimage.com/112x112/ffffff/e2e8f0.png&text=Logo'">
+        <div class="title">
+          <h1>Dashboard Murid</h1>
+          <span>Halo, <strong data-username></strong> 👋</span>
+        </div>
+		
+      </div>
+      <div class="menu">
+        <button class="btn" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <div class="card notice info"><marquee style="font-size: 20px; color: blue;direction:right">SMP Negeri 3 Pakis, "BELIA BERPELITA" Berakhlak Mulia, Berdaya saing, Peduli Lingkungan, Cinta Budaya </marquee>
+
+</div>
+	
+   
+
+    <section class="grid" style="margin-top:16px">
+      <div id="aktivitas-1" class="card">  
+        <a href="suhu2.html"><span class="badge" style="font-size: 25px">Aktivitas 1</span>  </h3></a>
+        <p>Pada aktivitas 1 kalian akan mempelajari tentang:
+		<ol><li>pengertian suhu </li>
+			<li>macam-macam termometer</li>
+			<li>konversi satuan termometer</li>
+			<li>proyek membuat termometer sederhana</li>
+		</ol>
+		klik kotak berwarna biru yang bertuliskan aktivitas 1 untuk memulai belajar suhu
+		</p>
+      </div>
+      <div id="aktivitas 2" class="card">
+         <a href="kalor2.html"><span class="badge" style="font-size: 25px">Aktivitas 2</span>  </h3></a>
+        <p>Pada aktivitas 2 kalian akan mempelajari tentang:
+		<ol><li>pengertian kalor </li>
+			<li>menentukan jumlah kalor untuk menaikkan suhhu dan merubah wujud </li>
+			<li>mengidentifikasi dan menjelaskan contoh bentuk perpindahan kalor (konduksi, konveksi, dan radiasi)</li>
+			<li>proyek membuat alat konveksi udara</li>
+		</ol>
+		klik kotak berwarna biru yang bertuliskan aktivitas 2 untuk memulai belajar kalor
+		</p>
+      </div>
+      <div id="aktivitas-3" class="card">
+         <a href="pemuaian2.html"><span class="badge" style="font-size: 25px">Aktivitas 3</span>  </h3></a>
+        <p>Pada aktivitas 3 kalian akan mempelajari tentang:
+		<ol><li>pengertian pemuaian </li>
+			<li>jenis-jenis pemuaian </li>
+			<li>mengklasifikasikan bentuk atau contoh pemuaian dalam kehidupan sehari-hari</li>
+		</ol>
+		klik kotak berwarna biru yang bertuliskan aktivitas 3 untuk memulai belajar pemuaian.
+		</p>
+      </div>
+      <div id="sumatif" class="card">
+        <a href="sumatif2.html"><span class="badge" style="font-size: 25px">Sumatif</span>  </h3></a>
+        <p>Setelah kalian menyelesaikan semua aktivitas, kini saatnya kalian akan di uji kemampuan kalian dalam asesmen sumatif.<br>
+		Dalam asesmen sumatif kalian juga diminta untuk menuliskan refleksi pembelajaran.<br>
+		Apa kegunaan asesmen sumatif?
+		<ol><li>Untuk mengukur ketercapaian belajar kalian </li>
+			<li>Nilai Asesmen sumatif ikut menentukan nilai raport. </li>
+			<li>Bagi yang nilainya sudah mencukupi maka kalian dapat memperoleh sertifikat.</li>
+		</ol>
+		Jangan kawatir, bagi yang belum tuntas bisa mengulang kok, sampai kalian mendapatkan sertifikat.<br>
+		Klik kotak berwarna biru yang bertuliskan sumatif 1
+		</p>
+      </div>
+    </section>
+	<CENTER><section class="grid" style="margin-top:16px">
+      <div class="card notice ok">
+        <strong>SELAMAT BELAJAR, SEMOGA SUKSES</strong> 
+	  </div>
+	  
+    </section></CENTER>
+  </div>
+<footer class="container footer">
+    &copy; <span id="year"></span>  "Media Pembelajaran IPA".
+  </footer>
+  <script>
+    function logout(){ localStorage.removeItem('ipa_user'); window.location.href='index.html'; }
+  </script>
+
+<script>
+  (function(){
+    const user = JSON.parse(localStorage.getItem('ipa_user')||'null');
+    const required = document.body.getAttribute('data-role');
+    if(!user){ window.location.href = 'login.html'; return; }
+    if(required && user.role !== required){
+      alert('Anda tidak memiliki akses ke halaman ini.');
+      window.location.href = 'login.html';
+      return;
+    }
+    const nameEls = document.querySelectorAll('[data-username]');
+    nameEls.forEach(el => el.textContent = user.name || user.username);
+  })();
+</script>
+
+</body>
+</html>

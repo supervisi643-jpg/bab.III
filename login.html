@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+  <link rel="icon" href="assets/icon.png" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="container">
+   
+
+    <div class="card login-card" style="background-color : gray">
+      <h2 style="margin-top:0 ;text-align: center; color :blue">Login Dulu</h2>
+      <p class="helper" style="text-align: center; color: blue">Pilih level, lalu masukkan <em>username</em> dan <em>password</em> yang telah terdaftar.</p>
+      <form id="loginForm">
+        <div class="form-row">
+          <label for="role" style="color: blue">Level</label>
+          <select id="role" required>
+            <option value="">-- Pilih Level --</option>
+            <option value="siswa">Murid</option>
+            <option value="guru">Guru</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="username" style="color: blue">Username</label>
+          <input id="username" type="text" placeholder="contoh: 2534" required />
+        </div>
+        <div class="form-row">
+          <label for="password" style="color: blue">Password</label>
+          <input id="password" type="password" placeholder="•••••••" required />
+        </div>
+        <button type="submit" class="btn" style="width:100%"><strong>Login</strong></button>
+		 
+        <div id="alert" class="alert">
+		<center><a href="index.html" style="class=btn outline">Kembali</a></center></div>
+      </form>	   
+    </div>
+	
+	
+	<main class="container-sos">
+
+   <center><a   href="https://wa.me/6285292019172" target="_blank" rel="noopener">📱 Hubungi Guru</a></center>
+  
+  </main>
+  </div>
+  <footer class="container footer">
+    &copy; <span id="year"></span> "Media Pembelajaran IPA".
+  </footer>
+
+  <script>
+    async function readCSV(url){
+      const res = await fetch(url);
+      if(!res.ok) throw new Error('Gagal memuat spreadsheet');
+      const text = await res.text();
+      const [headerLine, ...lines] = text.trim().split(/\r?\n/);
+      const headers = headerLine.split(',').map(h=>h.trim());
+      return lines.map(line => {
+        const cols = line.split(',').map(c=>c.trim());
+        const obj = {};
+        headers.forEach((h,i)=> obj[h] = cols[i] || '');
+        return obj;
+      });
+    }
+
+    function notify(type, msg){
+      const el = document.getElementById('alert');
+      const map = {info:'notice info', ok:'notice ok', warn:'notice warn', danger:'notice danger'};
+      el.className = 'alert card '+(map[type]||'notice info');
+      el.textContent = msg;
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const role = document.getElementById('role').value;
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+
+      if(!role) return notify('warn','Silakan pilih level terlebih dahulu.');
+
+      try{
+        const users = await readCSV('assets/users1.csv');
+        const user = users.find(u => u.username===username);
+        if(!user){ return notify('danger','Username tidak ditemukan.'); }
+        if(user.password !== password){ return notify('danger','Password salah.'); }
+        if(user.role !== role){
+          return notify('warn','Level tidak sesuai dengan akun. Periksa pilihan level Anda.');
+        }
+        localStorage.setItem('ipa_user', JSON.stringify({username, role, name:user.displayName}));
+        notify('ok','Login berhasil. Mengarahkan ke dashboard...');
+        setTimeout(()=>{
+          if(role === 'guru') window.location.href = 'dashboard-guru.html';
+          else window.location.href = 'dashboard-siswa.html';
+        }, 700);
+      }catch(err){
+        notify('danger','Terjadi kesalahan saat memuat data. Pastikan file users.csv tersedia.');
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+</html>

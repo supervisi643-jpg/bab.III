@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f9f9f9;}
+    nav { background:#4facfe; padding:10px; display:flex; align-items:center;}
+    nav a, nav .dropdown { color:white; margin-right:20px; text-decoration:none; font-weight:bold; position:relative; cursor:pointer; }
+    nav .dropdown-content {
+      display:none; position:absolute; top:35px; left:0; background:white; min-width:150px;
+      box-shadow:0 4px 8px rgba(0,0,0,0.2); border-radius:8px; z-index:100;
+    }
+    nav .dropdown-content a {
+      color:#333; padding:10px; display:block; text-decoration:none;
+    }
+    nav .dropdown-content a:hover { background:#eee; }
+    h2 { margin:20px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="?page=dashboard_guru">Home</a>
+    <div class="dropdown">Aktivitas ▼
+      <div class="dropdown-content">
+        <a href="#">Aktivitas 1</a>
+        <a href="#">Aktivitas 2</a>
+        <a href="#">Aktivitas 3</a>
+      </div>
+    </div>
+    <div class="dropdown">Formatif ▼
+      <div class="dropdown-content">
+        <a href="#">Formatif 1</a>
+        <a href="#">Formatif 2</a>
+        <a href="#">Formatif 3</a>
+      </div>
+    </div>
+    <div class="dropdown">Sumatif ▼
+      <div class="dropdown-content">
+        <a href="#">Sumatif 1</a>
+        <a href="#">Sumatif 2</a>
+        <a href="#">Sumatif 3</a>
+      </div>
+    </div>
+    <a href="?page=login">Logout</a>
+  </nav>
+  
+  <h2>Dashboard Guru</h2>
+  <p>Selamat datang, <?= decodeURIComponent(this.parameter.name) ?>!</p>
+
+  <script>
+    // interaktif dropdown
+    document.querySelectorAll(".dropdown").forEach(drop => {
+      drop.addEventListener("click", function(e) {
+        e.stopPropagation();
+        closeAllDropdowns();
+        this.querySelector(".dropdown-content").style.display = "block";
+      });
+    });
+
+    document.body.addEventListener("click", closeAllDropdowns);
+
+    function closeAllDropdowns(){
+      document.querySelectorAll(".dropdown-content").forEach(menu=>{
+        menu.style.display = "none";
+      });
+    }
+  </script>
+</body>
+</html>
